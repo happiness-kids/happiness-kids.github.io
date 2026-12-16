@@ -78,7 +78,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 採用ページの構成（2026-12-03〜）
 
-`recruit/index.html` は「ヒーロー（キャッチフレーズ）→ スタッフインタビューのカード2枚 → イントロ → 求人一覧（`#jobs`）」の順。カードは `recruit/interview.html` の各記事（`#hoikushi`、`#jidoushidouin`）へリンクする。
+`recruit/index.html` は「ヒーロー（キャッチフレーズ＋「ハピネスキッズでは〜」の一文）→ スタッフインタビューのカード2枚 → 求人一覧（`#jobs`）」の順。イントロカードは「採用情報」の文字がヒーローと重複するため2026-12-16に廃止し、文言をヒーローへ移した。カードは `recruit/interview.html` の各記事（`#hoikushi`、`#jidoushidouin`）へリンクする。
 - **スタッフの氏名・イニシャルは載せない**（運営者の方針）。職種と入社年だけを表示する。
 - 写真は `assets/images/interview/hoikushi.jpg`・`jidoushidouin.jpg`（採用ページのカードとインタビューページで共用、4:3にトリミング表示）。**ファイル名に氏名を入れない。** 公開前に位置情報などのメタデータ（EXIF/XMP）を除去する。ファイルが無いときは空の枠になる。
 - **児童指導員任用資格の説明カード（2026-12-07〜）**：文面は `parts/ninyou-shikaku.html` だけで管理する（**index.htmlには書かない**）。jobs.json で `showNinyou: true` の求人がある時だけ、`jobs.js` がこの文面を読み込んで説明カード（`<dialog>`、右上の×と下の「閉じる」付き）を組み立て、その求人に「児童指導員任用資格とは？」ボタンを付ける。`showNinyou` は job-generator の基本情報のチェックボックスで設定する（職種名での自動判定はしない＝運営者判断。児童指導員の求人が複数並ぶ時は一番上の1件だけで良い）。条件は「児童福祉施設の設備及び運営に関する基準」第43条に基づく。**古い厚労省PDF（2014年資料）は現行条文と食い違うため案内先にしない**。法改正時はカードの文面を直す。
@@ -120,9 +120,6 @@ Instagram投稿を更新する際は `parts/instagram.txt` の内容を差し替
 
 - **Instagramの「続きを読む」ボタンに競合状態（レースコンディション）がある**
   `assets/js/instagram.js` は埋め込み挿入の800ms後に一度だけ高さを判定し、低ければボタンを非表示にする。Instagramのembed.jsの描画が800msより遅い場合（遅い回線など）、判定時点ではまだ高さが低い→ボタンが消される→その後コンテンツが300pxを超えて伸びる、という順序になると、**下部がフェードで隠れたまま展開手段がなくなる**。修正案：`ResizeObserver` でプレビュー内の高さ変化を監視して判定し直す。
-
-- **`recruit/index.html` 冒頭のHTMLコメントが古い**
-  「index2.html」「完成・テスト後に index.html と差し替える」という下書き時代のコメントが残っている。実態（このファイルが本番）に合わせて書き換えるべき。
 
 - **`recruit/googleee3cadb9d04adf36.html`（Search Console確認ファイル）が `/recruit/` 配下にある**
   サイト全体でプロパティ登録しているなら、本来はルート直下に置くべき。登録単位を要確認。
