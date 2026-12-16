@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## 設計方針
+
+- **原則、各 `index.html` は作成後触らない。** 後から変わりうる文面やデータは `parts/`（読み込み用の部品）や `assets/data/`（JSON）に置き、JavaScriptで読み込んで表示する（例：`parts/instagram.txt`、`parts/ninyou-shikaku.html`、`assets/data/jobs.json`）。
+
 ## サイト概要
 
 放課後等デイサービス「ハピネスキッズ」（高知市）の公式Webサイト。GitHub Pages で静的ホスティング。ビルドツール・パッケージマネージャー・テストフレームワークは一切なし。
@@ -36,7 +40,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## CSS適用対象ページとスタンドアロンページ
 
-`common.css` を読み込むページ：`index.html`、`about/index.html`、`contact/index.html`、`disclosure/index.html`、`recruit/index.html`、`recruit/job-*.html`（GitHub Actionsが自動生成する求人詳細ページ）
+`common.css` を読み込むページ：`index.html`、`about/index.html`、`contact/index.html`、`disclosure/index.html`、`recruit/index.html`、`recruit/interview.html`（スタッフインタビュー、手書き）、`recruit/job-*.html`（GitHub Actionsが自動生成する求人詳細ページ）
 
 スタンドアロンCSS（`<style>` タグ内に独自スタイルを持つ）：`tools/job-generator.html`
 
@@ -71,6 +75,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 掲載終了・削除された求人のデータは、サイト上には表示しない（一覧にも出さない・HTMLも公開しない）が、**運営者が後から参照・再利用できる形で保持**しておく（例：`jobs.json`とは別にアーカイブ用のJSONを設ける、または`jobs.json`内にアーカイブフラグを持たせる等）。
 - 目的は、以前と同じ・似た求人を再度掲載する際に、過去の記載内容（仕事内容・給与・条件文言など）をコピー可能にすること。
 - この方針が固まるまでは、運営者は掲載終了した求人エントリを `jobs.json` から安易に削除しないよう注意する（削除するとページも消え、参照できなくなるため）。
+
+## 採用ページの構成（2026-12-03〜）
+
+`recruit/index.html` は「ヒーロー（キャッチフレーズ）→ スタッフインタビューのカード2枚 → イントロ → 求人一覧（`#jobs`）」の順。カードは `recruit/interview.html` の各記事（`#hoikushi`、`#jidoushidouin`）へリンクする。
+- **スタッフの氏名・イニシャルは載せない**（運営者の方針）。職種と入社年だけを表示する。
+- 写真は `assets/images/interview/hoikushi.jpg`・`jidoushidouin.jpg`（採用ページのカードとインタビューページで共用、4:3にトリミング表示）。**ファイル名に氏名を入れない。** 公開前に位置情報などのメタデータ（EXIF/XMP）を除去する。ファイルが無いときは空の枠になる。
+- **児童指導員任用資格の説明カード（2026-12-07〜）**：文面は `parts/ninyou-shikaku.html` だけで管理する（**index.htmlには書かない**）。jobs.json で `showNinyou: true` の求人がある時だけ、`jobs.js` がこの文面を読み込んで説明カード（`<dialog>`、右上の×と下の「閉じる」付き）を組み立て、その求人に「児童指導員任用資格とは？」ボタンを付ける。`showNinyou` は job-generator の基本情報のチェックボックスで設定する（職種名での自動判定はしない＝運営者判断。児童指導員の求人が複数並ぶ時は一番上の1件だけで良い）。条件は「児童福祉施設の設備及び運営に関する基準」第43条に基づく。**古い厚労省PDF（2014年資料）は現行条文と食い違うため案内先にしない**。法改正時はカードの文面を直す。
 
 ## Instagramセクションの仕組み
 

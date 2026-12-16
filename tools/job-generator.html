@@ -166,6 +166,8 @@ details summary { cursor:pointer; font-weight:bold; font-size:.9rem; color:var(-
       <input type="text" id="f-filename" placeholder="例：job-hoikushi-p">
       <label class="label-web">一覧カード用コメント</label>
       <input type="text" id="f-comment" placeholder="例：ブランクのある方も歓迎。">
+      <label class="field-toggle label-web"><input type="checkbox" id="f-show-ninyou" style="width:auto;"> 一覧に「児童指導員任用資格とは？」ボタンを表示する</label>
+      <p class="setting-note">チェックすると、採用ページの「募集中の求人」でこの求人に説明カードを開くボタンが付きます。児童指導員の求人が複数並ぶときは、一番上の1件だけにチェックすれば十分です。</p>
       <label class="label-web">ハローワーク求人番号（任意）</label>
       <input type="text" id="f-hw-number" placeholder="例：12345-67890123">
       <p class="setting-note">入力すると、詳細ページの「応募方法」にハローワークでの応募案内が表示されます。空欄なら表示されません。</p>
@@ -670,7 +672,7 @@ async function checkGitHubSync() {
 }
 
 function fieldLabel(k) {
-  return { start: "掲載開始日", end: "掲載終了日", title: "募集職種名", comment: "コメント", hwNumber: "ハローワーク求人番号" }[k] || k;
+  return { start: "掲載開始日", end: "掲載終了日", title: "募集職種名", comment: "コメント", hwNumber: "ハローワーク求人番号", showNinyou: "任用資格ボタン" }[k] || k;
 }
 
 function showSyncConflict(diff, githubJobs) {
@@ -930,6 +932,7 @@ function loadJobIntoForm(j) {
   set("f-filename",  j.filename);
   set("f-comment",   j.comment);
   set("f-hw-number", j.hwNumber);
+  document.getElementById("f-show-ninyou").checked = !!j.showNinyou;
   set("f-start",     j.start);
   set("f-end",       j.end);
   document.getElementById("f-employment").value  = j.employment || "PART_TIME";
@@ -998,6 +1001,8 @@ function getFormValues() {
     expMonths:    parseInt(document.getElementById("f-exp-months").value) || 0,
     expInPlaceOfEdu: document.getElementById("f-exp-in-place").checked,
   };
+  // 任用資格ボタンは表示する時だけ保存（未チェックの求人のjobs.jsonには項目を残さない）
+  if (document.getElementById("f-show-ninyou").checked) v.showNinyou = true;
   // 記載チェックが入り、かつ非空の項目だけを保存（空項目はjobs.jsonに残さない）
   OPT_FIELDS.forEach(c => {
     const chk = document.querySelector(`.opt-chk[data-key="${c.key}"]`);
@@ -1033,6 +1038,7 @@ function clrForm() {
     if (ta) ta.value = "";
     toggleOv(c.key);
   });
+  document.getElementById("f-show-ninyou").checked = false;
   document.getElementById("f-edu-enabled").checked = false;
   document.querySelectorAll(".f-edu-cred").forEach(cb => { cb.checked = false; });
   document.getElementById("f-exp-enabled").checked = false;

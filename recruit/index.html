@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<!-- recruit/index2.html 採用情報ページ v1.0 -->
-<!-- ※完成・テスト後に index.html と差し替える -->
+<!-- recruit/index.html 採用情報ページ v2.0（ヒーロー → スタッフインタビュー → イントロ → 求人一覧） -->
 <!-- リンク変更時注意：footer-nav の ../recruit/ がこのページを指す -->
 <html lang="ja">
 <head>
@@ -31,14 +30,52 @@
   </div>
 </header>
 
+<!-- ヒーロー（キャッチフレーズ）
+     ※文節ごとに <span class="recruit-hero-line"> で区切り、画面幅が狭いときは文節の切れ目で改行する -->
+<section class="recruit-hero">
+  <p class="recruit-hero-label">採用情報</p>
+  <h1 class="recruit-hero-catch">
+    <span class="recruit-hero-line">あなたの「やりたい!」を</span>
+    <span class="recruit-hero-line">子どもたちの「できた!」に</span>
+    <span class="recruit-hero-line">つなげてみませんか？</span>
+  </h1>
+</section>
+
+<!-- スタッフインタビュー（全文は interview.html）
+     写真は assets/images/interview/hoikushi.jpg・jidoushidouin.jpg を置くだけで表示される（無い間は空の枠） -->
+<section class="recruit-interview">
+  <h2>スタッフインタビュー</h2>
+  <p class="recruit-interview-lead">「やってみたい」を形にしたスタッフに話を聞きました。</p>
+  <div class="interview-cards">
+    <a class="interview-card" href="interview.html#hoikushi">
+      <div class="interview-card-photo"><img src="../assets/images/interview/hoikushi.jpg" alt="" width="1200" height="900" loading="lazy" onerror="this.remove()"></div>
+      <div class="interview-card-body">
+        <p class="interview-profile">保育士｜2022年入社</p>
+        <h3>「やってみん？」の一言で、子どもの頃の思い出が親子行事に</h3>
+        <p>面接で話した「親子で味噌づくり」。入社後、本当に任せてもらえました。</p>
+        <span class="interview-card-more">続きを読む</span>
+      </div>
+    </a>
+    <a class="interview-card" href="interview.html#jidoushidouin">
+      <div class="interview-card-photo"><img src="../assets/images/interview/jidoushidouin.jpg" alt="" width="1200" height="900" loading="lazy" onerror="this.remove()"></div>
+      <div class="interview-card-body">
+        <p class="interview-profile">児童指導員｜2025年入社</p>
+        <h3>面接で語った「親子写真」の夢が、撮影会として実現</h3>
+        <p>前の職場で感じた思いに共感してもらえたことが、入社の決め手でした。</p>
+        <span class="interview-card-more">続きを読む</span>
+      </div>
+    </a>
+  </div>
+</section>
+
 <!-- イントロ -->
 <section class="recruit-intro">
-  <h1>採用情報</h1>
+  <h2>採用情報</h2>
   <p>ハピネスキッズでは、子どもたちの成長を一緒に支えるスタッフを募集しています。</p>
 </section>
 
 <!-- 求人一覧 -->
-<section class="recruit-jobs">
+<section class="recruit-jobs" id="jobs">
   <h2>募集中の求人</h2>
   <ul id="recruit-list" class="recruit-list"></ul>
 </section>
