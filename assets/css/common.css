@@ -999,6 +999,22 @@ img.index-contact-cta-icon{
   object-fit: cover;
 }
 
+/* 写真の説明（小さく控えめに） */
+.interview-photo-caption {
+  margin: 6px 0 0;
+  font-size: 0.75rem;
+  color: var(--sub-text);
+  text-align: right;
+}
+
+.interview-card .interview-photo-caption {
+  padding: 0 22px;
+}
+
+.interview-article .interview-photo-caption {
+  margin-bottom: var(--space-gap);
+}
+
 .interview-card-body {
   display: flex;
   flex-direction: column;
@@ -1052,7 +1068,7 @@ img.index-contact-cta-icon{
 }
 
 .interview-article .interview-photo {
-  margin: 0 -28px var(--space-gap);
+  margin: 0 -28px;
 }
 
 .interview-article h2 {
@@ -1414,7 +1430,7 @@ img.index-contact-cta-icon{
   }
 
   .interview-article .interview-photo {
-    margin: 0 -20px var(--space-gap);
+    margin: 0 -20px;
   }
 
   .interview-article h2 {
